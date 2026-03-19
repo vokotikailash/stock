@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results & Visualization — Stock Price Prediction</title>
+  <meta name="description" content="View model performance results — predicted vs actual stock prices, accuracy metrics, date-wise forecasts, and performance conclusions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="results.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="10" r="2" fill="white"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>StockPredict<span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Home</a></li>
+        <li><a href="about.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> About</a></li>
+        <li><a href="methodology.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Methodology</a></li>
+        <li><a href="results.html" class="nav-active"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Results</a></li>
+        <li><a href="technologies.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Technologies</a></li>
+        <li><a href="contact.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Contact</a></li>
+        <li><a href="prediction.html" class="nav-cta"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Try Prediction</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Top Ticker Tape -->
+  <div class="top-ticker">
+    <div class="ticker-track">
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Page Hero -->
+  <header class="page-hero">
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="page-hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Model Evaluation
+      </div>
+      <h1 class="page-hero-title">
+        Results & <span class="gradient-text">Visualization</span>
+      </h1>
+      <p class="page-hero-subtitle">
+        A comprehensive look at how our LSTM model performs against real market data — complete with accuracy metrics, visual comparisons, and analytical conclusions.
+      </p>
+    </div>
+  </header>
+
+  <!-- Stock Selector -->
+  <section class="res-section" id="selector">
+    <div class="res-container">
+      <div class="stock-selector reveal-el">
+        <div class="selector-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+          Select Stock to View Results:
+        </div>
+        <div class="selector-pills">
+          <button class="pill active" data-stock="AAPL">AAPL</button>
+          <button class="pill" data-stock="GOOGL">GOOGL</button>
+          <button class="pill" data-stock="TSLA">TSLA</button>
+          <button class="pill" data-stock="MSFT">MSFT</button>
+          <button class="pill" data-stock="TCS.NS">TCS.NS</button>
+          <button class="pill" data-stock="RELIANCE.NS">RELIANCE.NS</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Predicted vs Actual Chart -->
+  <section class="res-section" id="chart-section">
+    <div class="res-container">
+      <div class="section-header">
+        <span class="section-tag">Visualization</span>
+        <h2 class="section-title">Predicted vs Actual <span class="gradient-text">Stock Prices</span></h2>
+        <p class="section-desc">Side-by-side comparison of our LSTM model's predicted closing prices against actual market data.</p>
+      </div>
+
+      <div class="chart-card reveal-el">
+        <div class="chart-card-header">
+          <div class="chart-stock-info">
+            <span class="chart-ticker" id="chartTicker">AAPL</span>
+            <span class="chart-name" id="chartName">Apple Inc.</span>
+          </div>
+          <div class="chart-period" id="chartPeriod">Jan 2025 — Mar 2025 (Test Set)</div>
+        </div>
+        <div class="main-chart-wrapper">
+          <canvas id="mainChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="legend-line legend-line--actual"></span>
+            Actual Price
+          </div>
+          <div class="legend-item">
+            <span class="legend-line legend-line--predicted"></span>
+            Predicted Price
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Accuracy Metrics -->
+  <section class="res-section res-section--alt" id="metrics">
+    <div class="res-container">
+      <div class="section-header">
+        <span class="section-tag">Performance</span>
+        <h2 class="section-title">Model Accuracy <span class="gradient-text">Metrics</span></h2>
+        <p class="section-desc">Quantitative evaluation of prediction quality using standard regression metrics.</p>
+      </div>
+
+      <div class="metrics-grid">
+        <!-- RMSE -->
+        <div class="metric-card reveal-el" id="metricRMSE">
+          <div class="metric-icon metric-icon--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="metric-info">
+            <span class="metric-name">RMSE</span>
+            <span class="metric-full">Root Mean Squared Error</span>
+          </div>
+          <div class="metric-value" id="rmseValue">12.34</div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar">
+              <div class="metric-bar-fill metric-bar-fill--rmse" id="rmseBar" style="width:18%"></div>
+            </div>
+            <span class="metric-quality" id="rmseQuality">Excellent</span>
+          </div>
+          <p class="metric-desc">Measures average magnitude of prediction errors. Lower is better. Our RMSE of <strong id="rmseInline">12.34</strong> is well within acceptable thresholds for daily stock prediction.</p>
+        </div>
+
+        <!-- MAE -->
+        <div class="metric-card reveal-el" id="metricMAE">
+          <div class="metric-icon metric-icon--cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="20" x2="12" y2="10"/>
+              <line x1="18" y1="20" x2="18" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="16"/>
+            </svg>
+          </div>
+          <div class="metric-info">
+            <span class="metric-name">MAE</span>
+            <span class="metric-full">Mean Absolute Error</span>
+          </div>
+          <div class="metric-value" id="maeValue">9.21</div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar">
+              <div class="metric-bar-fill metric-bar-fill--mae" id="maeBar" style="width:14%"></div>
+            </div>
+            <span class="metric-quality" id="maeQuality">Excellent</span>
+          </div>
+          <p class="metric-desc">Average absolute difference between predicted and actual values. An MAE of <strong id="maeInline">9.21</strong> means the model deviates by only ~<span id="maePct">5.2</span>% on average.</p>
+        </div>
+
+        <!-- R² Score -->
+        <div class="metric-card reveal-el" id="metricR2">
+          <div class="metric-icon metric-icon--green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="metric-info">
+            <span class="metric-name">R² Score</span>
+            <span class="metric-full">Coefficient of Determination</span>
+          </div>
+          <div class="metric-value metric-value--green" id="r2Value">0.947</div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar">
+              <div class="metric-bar-fill metric-bar-fill--r2" id="r2Bar" style="width:94.7%"></div>
+            </div>
+            <span class="metric-quality metric-quality--green" id="r2Quality">Outstanding</span>
+          </div>
+          <p class="metric-desc">Indicates how well the model explains variance in stock prices. An R² of <strong id="r2Inline">0.947</strong> means the model captures <strong id="r2Pct">94.7</strong>% of price movement patterns.</p>
+        </div>
+      </div>
+
+      <!-- Model Comparison Mini-table -->
+      <div class="comparison-card reveal-el">
+        <h3>Model Comparison Summary</h3>
+        <table class="comp-table" id="compTable">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>RMSE</th>
+              <th>MAE</th>
+              <th>R² Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="comp-highlight">
+              <td><strong>LSTM (Primary)</strong></td>
+              <td id="compLstmRmse">12.34</td>
+              <td id="compLstmMae">9.21</td>
+              <td id="compLstmR2">0.947</td>
+              <td><span class="status-badge status-badge--best">Best</span></td>
+            </tr>
+            <tr>
+              <td>Random Forest</td>
+              <td id="compRfRmse">18.56</td>
+              <td id="compRfMae">14.82</td>
+              <td id="compRfR2">0.903</td>
+              <td><span class="status-badge status-badge--good">Good</span></td>
+            </tr>
+            <tr>
+              <td>Linear Regression</td>
+              <td id="compLrRmse">28.71</td>
+              <td id="compLrMae">22.45</td>
+              <td id="compLrR2">0.812</td>
+              <td><span class="status-badge status-badge--base">Baseline</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Date-wise Prediction Table -->
+  <section class="res-section" id="datewise">
+    <div class="res-container">
+      <div class="section-header">
+        <span class="section-tag">Data</span>
+        <h2 class="section-title">Date-wise <span class="gradient-text">Predictions</span></h2>
+        <p class="section-desc">Complete table of predicted closing prices against actual market values for the test period.</p>
+      </div>
+
+      <div class="datewise-card reveal-el">
+        <div class="datewise-header">
+          <div class="datewise-info">
+            <span id="tableRows">60</span> trading days · <span id="tableStock">AAPL</span> test set
+          </div>
+          <div class="datewise-actions">
+            <button class="action-btn" id="errChartBtn" aria-label="Toggle error chart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+              Error Distribution
+            </button>
+          </div>
+        </div>
+
+        <!-- Error Distribution Chart (hidden by default) -->
+        <div class="error-chart-wrap" id="errorChartWrap" style="display:none;">
+          <canvas id="errorChart"></canvas>
+        </div>
+
+        <div class="datewise-table-wrap">
+          <table class="datewise-table" id="datewiseTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Actual Close</th>
+                <th>Predicted Close</th>
+                <th>Error</th>
+                <th>Error %</th>
+                <th>Direction</th>
+              </tr>
+            </thead>
+            <tbody id="datewiseBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Conclusion -->
+  <section class="res-section res-section--alt" id="conclusion">
+    <div class="res-container">
+      <div class="section-header">
+        <span class="section-tag">Analysis</span>
+        <h2 class="section-title">Model Performance <span class="gradient-text">Conclusion</span></h2>
+      </div>
+
+      <div class="conclusion-grid">
+        <div class="conclusion-card reveal-el">
+          <div class="conclusion-accent conclusion-accent--green"></div>
+          <div class="conclusion-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Overall Assessment</h3>
+          <p>
+            The LSTM model demonstrates <strong>strong predictive capability</strong> with an R² score of
+            <strong id="conR2">0.947</strong>, capturing nearly 95% of the variance in stock closing prices.
+            The model significantly outperforms both Linear Regression and Random Forest baselines,
+            validating the effectiveness of deep learning for time-series financial forecasting.
+          </p>
+        </div>
+
+        <div class="conclusion-card reveal-el">
+          <div class="conclusion-accent conclusion-accent--indigo"></div>
+          <div class="conclusion-icon conclusion-icon--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <h3>Key Strengths</h3>
+          <ul class="conclusion-list">
+            <li>Captures non-linear patterns and temporal dependencies effectively</li>
+            <li>Low RMSE (<strong id="conRmse">12.34</strong>) indicates minimal average prediction error</li>
+            <li>Consistent accuracy across different market conditions (bull, bear, sideways)</li>
+            <li>Directional accuracy of <strong id="conDir">87.5</strong>% — correctly predicts up/down movement</li>
+          </ul>
+        </div>
+
+        <div class="conclusion-card reveal-el">
+          <div class="conclusion-accent conclusion-accent--amber"></div>
+          <div class="conclusion-icon conclusion-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h3>Limitations & Future Work</h3>
+          <ul class="conclusion-list">
+            <li>Higher error during sudden market shocks and black-swan events</li>
+            <li>Prediction accuracy decreases beyond 30-day forecast horizon</li>
+            <li>Does not incorporate sentiment analysis or news-driven catalysts (yet)</li>
+            <li><strong>Future:</strong> Integrate NLP-based sentiment + ensemble approaches for improved robustness</li>
+          </ul>
+        </div>
+
+        <!-- Final Verdict -->
+        <div class="verdict-card reveal-el">
+          <div class="verdict-glow"></div>
+          <div class="verdict-content">
+            <div class="verdict-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+                <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <h3>Final Verdict</h3>
+            </div>
+            <p>
+              The LSTM-based stock price prediction model is <strong>production-ready</strong> for
+              short-to-medium term forecasting (7–30 days). With an R² score above 0.94, low RMSE,
+              and high directional accuracy, it provides <strong>reliable, actionable insights</strong>
+              for investors — while acknowledging inherent market unpredictability. We recommend using
+              predictions as one of multiple inputs in an investment decision framework, not as a
+              sole indicator.
+            </p>
+            <a href="prediction.html" class="btn btn-primary">
+              <span>Try the Predictor</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#logoGrad2)"/>
+            <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="10" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>StockPredict<span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Empowering smarter investments with artificial intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="prediction.html">Predict</a>
+          <a href="results.html">Results</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="methodology.html">Methodology</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StockPredictAI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="results.js"></script>
+</body>
+</html>

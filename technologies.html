@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technologies — Stock Price Prediction</title>
+  <meta name="description" content="Explore the full technology stack powering our stock price prediction system — from frontend frameworks to ML libraries and data sources." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="technologies.css" />
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="10" r="2" fill="white"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>StockPredict<span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Home</a></li>
+        <li><a href="about.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> About</a></li>
+        <li><a href="methodology.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Methodology</a></li>
+        <li><a href="results.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Results</a></li>
+        <li><a href="technologies.html" class="nav-active"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Technologies</a></li>
+        <li><a href="prediction.html" class="nav-cta"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Try Prediction</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Top Ticker Tape -->
+  <div class="top-ticker">
+    <div class="ticker-track">
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Page Hero -->
+  <header class="page-hero">
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="page-hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Tech Stack
+      </div>
+      <h1 class="page-hero-title">
+        Technologies <span class="gradient-text">Used</span>
+      </h1>
+      <p class="page-hero-subtitle">
+        A curated collection of modern tools, frameworks, and libraries that power every layer of our stock prediction platform.
+      </p>
+    </div>
+  </header>
+
+  <!-- Tech Stack Overview Strip -->
+  <section class="tech-section" id="overview">
+    <div class="tech-container">
+      <div class="overview-strip reveal-el">
+        <div class="overview-stat">
+          <span class="overview-num">5</span>
+          <span class="overview-label">Categories</span>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-stat">
+          <span class="overview-num">18+</span>
+          <span class="overview-label">Technologies</span>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-stat">
+          <span class="overview-num">100%</span>
+          <span class="overview-label">Open Source</span>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-stat">
+          <span class="overview-num">2026</span>
+          <span class="overview-label">Up to Date</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category 1: Frontend ===== -->
+  <section class="tech-section" id="frontend">
+    <div class="tech-container">
+      <div class="category-header reveal-el">
+        <div class="category-icon category-icon--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <span class="category-tag">Layer 1</span>
+          <h2 class="category-title">Frontend</h2>
+          <p class="category-desc">User interface technologies delivering a responsive, interactive experience.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <!-- HTML -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--orange"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M6 4l3.5 38L24 46l14.5-4L42 4H6z" fill="#E44D26"/><path d="M24 42.4l11.7-3.24L39 8H24v34.4z" fill="#F16529"/><path d="M24 17.4h-6.2l-.4-4.8H24V8H12.8l.1 1.6 1.2 13.6H24v-5.8zm0 13.2l-6-1.6-.4-4.4h-4.8l.8 8.4L24 36v-5.4z" fill="#EBEBEB"/><path d="M24 17.4V22h5.8l-.6 6.4-5.2 1.4V34l9.6-2.6.1-1.2 1.1-12.2.1-1.6H24v1zm0-4.8v4.4h11l.1-1.2.3-2.8.1-1.2L24 12.6z" fill="#fff"/></svg>
+          </div>
+          <h3>HTML5</h3>
+          <p class="tech-role">Structure & Markup</p>
+          <p class="tech-desc">Semantic HTML5 elements for accessible, well-structured page layouts across all pages.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Semantic</span>
+            <span class="tech-tag">SEO-ready</span>
+            <span class="tech-tag">Accessible</span>
+          </div>
+        </div>
+
+        <!-- CSS -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--blue"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M6 4l3.5 38L24 46l14.5-4L42 4H6z" fill="#1572B6"/><path d="M24 42.4l11.7-3.24L39 8H24v34.4z" fill="#33A9DC"/><path d="M24 22h-6.6l-.4-5H24V12.6H12.4l.1 1.4 1.4 14.4H24V22zm0 10.8l-6.2-1.6-.4-4.4h-5l.8 9.4 10.8 3v-6.4z" fill="#EBEBEB"/><path d="M24 22v5.4h5.6l-.6 6-5 1.4v6.4l10.8-3 .1-.8 1.2-13.4.2-1.6H24zm0-9.4v5h11.2l.1-1.2.3-3.2.1-.6H24z" fill="#fff"/></svg>
+          </div>
+          <h3>CSS3</h3>
+          <p class="tech-role">Styling & Animations</p>
+          <p class="tech-desc">Custom properties, glassmorphism, gradients, responsive layouts, and smooth CSS transitions throughout.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Variables</span>
+            <span class="tech-tag">Responsive</span>
+            <span class="tech-tag">Animations</span>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--yellow"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="4" fill="#F7DF1E"/><path d="M13 36.2l3.4-2c.7 1.2 1.3 2.2 2.8 2.2 1.4 0 2.3-.6 2.3-2.8V19h4.2v14.7c0 4.6-2.7 6.7-6.6 6.7-3.6 0-5.6-1.8-6.6-4l.5-.2zm15.2-.6l3.4-2c.9 1.5 2 2.6 4 2.6 1.7 0 2.8-.8 2.8-2 0-1.4-.9-1.9-3.1-2.7l-1.1-.5c-3.1-1.3-5.1-3-5.1-6.4 0-3.2 2.4-5.6 6.2-5.6 2.7 0 4.6.9 6 3.3l-3.3 2.1c-.7-1.3-1.5-1.8-2.7-1.8-1.2 0-2 .8-2 1.8 0 1.3.8 1.8 2.6 2.6l1.1.5c3.6 1.6 5.6 3.2 5.6 6.7 0 3.9-3 6-7 6-3.9 0-6.5-1.9-7.7-4.3l.3-.3z" fill="#323330"/></svg>
+          </div>
+          <h3>JavaScript</h3>
+          <p class="tech-role">Interactivity & Logic</p>
+          <p class="tech-desc">ES6+ modules handling form validation, API calls, DOM manipulation, and dynamic chart rendering.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ES6+</span>
+            <span class="tech-tag">Async/Await</span>
+            <span class="tech-tag">DOM API</span>
+          </div>
+        </div>
+
+        <!-- React -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--cyan"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="4.4" fill="#61DAFB"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#61DAFB" stroke-width="1.8" fill="none"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#61DAFB" stroke-width="1.8" fill="none" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#61DAFB" stroke-width="1.8" fill="none" transform="rotate(120 24 24)"/></svg>
+          </div>
+          <h3>React</h3>
+          <p class="tech-role">Component Framework</p>
+          <p class="tech-desc">Component-based architecture for building reusable, state-driven UI elements and scalable interfaces.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Components</span>
+            <span class="tech-tag">Hooks</span>
+            <span class="tech-tag">Virtual DOM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category 2: Backend ===== -->
+  <section class="tech-section tech-section--alt" id="backend">
+    <div class="tech-container">
+      <div class="category-header reveal-el">
+        <div class="category-icon category-icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+            <line x1="6" y1="6" x2="6.01" y2="6"/>
+            <line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+        </div>
+        <div>
+          <span class="category-tag">Layer 2</span>
+          <h2 class="category-title">Backend</h2>
+          <p class="category-desc">Server-side technologies handling data processing, API endpoints, and model serving.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <!-- Python -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--blue"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M23.7 4C14.2 4 15 8.2 15 8.2l.02 4.4H24v1.3H10.7S4 12.9 4 23.5c0 10.6 5.8 10.2 5.8 10.2h3.5v-4.9s-.2-5.8 5.7-5.8h9.8s5.5.1 5.5-5.3V9s.8-5-10.6-5zm-5.4 2.9c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8z" fill="#3776AB"/><path d="M24.3 44c9.5 0 8.7-4.2 8.7-4.2l-.02-4.4H24v-1.3h13.3S44 35.1 44 24.5c0-10.6-5.8-10.2-5.8-10.2h-3.5v4.9s.2 5.8-5.7 5.8h-9.8s-5.5-.1-5.5 5.3V39s-.8 5 10.6 5zm5.4-2.9c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8 1.8.8 1.8 1.8-.8 1.8-1.8 1.8z" fill="#FFD43B"/></svg>
+          </div>
+          <h3>Python</h3>
+          <p class="tech-role">Core Language</p>
+          <p class="tech-desc">The primary backend language for data processing, model training, API development, and scripting.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">3.11+</span>
+            <span class="tech-tag">Type Hints</span>
+            <span class="tech-tag">Versatile</span>
+          </div>
+        </div>
+
+        <!-- Flask -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--gray"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="#fff" stroke-width="2" fill="none"/><path d="M16 18c0-4 3-7 8-7s8 3 8 7-3 5-8 8c-5 3-8 5-8 9h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <h3>Flask</h3>
+          <p class="tech-role">Web Framework</p>
+          <p class="tech-desc">Lightweight micro-framework serving REST APIs for prediction requests and data retrieval endpoints.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">REST API</span>
+            <span class="tech-tag">Lightweight</span>
+            <span class="tech-tag">Micro</span>
+          </div>
+        </div>
+
+        <!-- Django -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--green"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#092E20"/><path d="M20 12h5v18.6c-2.6.5-4.5.7-6.6.7-6.2 0-9.4-2.8-9.4-8.2 0-5.1 3.4-8.4 8.7-8.4.9 0 1.6.1 2.3.3V12zm0 8.2c-.6-.2-1.1-.3-1.8-.3-2.6 0-4 1.6-4 4.6 0 2.9 1.4 4.4 4 4.4.6 0 1.1 0 1.8-.2v-8.5zM30 12h5v14.6c0 5.1-.4 7.6-1.5 9.7-1 2-2.4 3.2-5.2 4.6l-4.6-2.2c2.6-1.2 3.8-2.4 4.7-4.2.9-1.8 1.2-3.8 1.2-9.2V12h.4z" fill="#fff"/></svg>
+          </div>
+          <h3>Django</h3>
+          <p class="tech-role">Full-Stack Framework</p>
+          <p class="tech-desc">Batteries-included framework for admin panels, user authentication, ORM, and robust backend architecture.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ORM</span>
+            <span class="tech-tag">Admin</span>
+            <span class="tech-tag">Batteries</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category 3: ML Libraries ===== -->
+  <section class="tech-section" id="ml">
+    <div class="tech-container">
+      <div class="category-header reveal-el">
+        <div class="category-icon category-icon--purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.4v1.1a4 4 0 1 1-4 0v-1.1A4 4 0 0 1 12 2z"/>
+            <path d="M8 14a4 4 0 0 0-4 4 4 4 0 0 0 4 4"/>
+            <path d="M16 14a4 4 0 0 1 4 4 4 4 0 0 1-4 4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="category-tag">Layer 3</span>
+          <h2 class="category-title">Machine Learning Libraries</h2>
+          <p class="category-desc">Powerful open-source libraries driving model training, data manipulation, and numerical computation.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid tech-grid--wide">
+        <!-- TensorFlow -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--orange"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4L6 14v10l8 4.6V20l10-5.8 10 5.8v8.6L26 33v-9.2l8-4.6V14L24 4z" fill="#FF6F00"/><path d="M24 4L6 14v10l8 4.6V20l10-5.8v34.6l8-4.6V14L24 4z" fill="#FF6F00" opacity=".7"/><path d="M14 28.6l10 5.8V44l-10-5.8V28.6z" fill="#FF6F00"/></svg>
+          </div>
+          <h3>TensorFlow</h3>
+          <p class="tech-role">Deep Learning Framework</p>
+          <p class="tech-desc">Core deep learning engine for building, training, and deploying the LSTM neural network model for time-series forecasting.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">GPU Support</span>
+            <span class="tech-tag">Production</span>
+            <span class="tech-tag">Scalable</span>
+          </div>
+        </div>
+
+        <!-- Keras -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--red"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#D00000"/><path d="M14 12v24h4V27l9 9h6l-11-10.5L33 15h-6l-9 9v-12h-4z" fill="#fff"/></svg>
+          </div>
+          <h3>Keras</h3>
+          <p class="tech-role">High-Level API</p>
+          <p class="tech-desc">Intuitive high-level neural network API running on top of TensorFlow — used for rapid model prototyping and layer composition.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Sequential</span>
+            <span class="tech-tag">Functional</span>
+            <span class="tech-tag">Callbacks</span>
+          </div>
+        </div>
+
+        <!-- Scikit-learn -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--blue"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#F89939"/><circle cx="18" cy="18" r="4" fill="#3499CD"/><circle cx="30" cy="18" r="4" fill="#9B4600"/><circle cx="24" cy="30" r="4" fill="#3499CD"/><circle cx="14" cy="30" r="3" fill="#9B4600"/><circle cx="34" cy="30" r="3" fill="#3499CD"/></svg>
+          </div>
+          <h3>Scikit-learn</h3>
+          <p class="tech-role">ML Toolkit</p>
+          <p class="tech-desc">Linear Regression, Random Forest, data preprocessing (MinMaxScaler), cross-validation, and model evaluation utilities.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Preprocessing</span>
+            <span class="tech-tag">Models</span>
+            <span class="tech-tag">Metrics</span>
+          </div>
+        </div>
+
+        <!-- Pandas -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--purple"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="14" y="4" width="6" height="16" rx="2" fill="#150458"/><rect x="14" y="26" width="6" height="16" rx="2" fill="#150458"/><rect x="28" y="10" width="6" height="16" rx="2" fill="#150458"/><rect x="28" y="32" width="6" height="12" rx="2" fill="#150458"/><rect x="14" y="21" width="6" height="3" rx="1" fill="#E70488"/><rect x="28" y="27" width="6" height="3" rx="1" fill="#E70488"/></svg>
+          </div>
+          <h3>Pandas</h3>
+          <p class="tech-role">Data Manipulation</p>
+          <p class="tech-desc">DataFrames for loading, cleaning, transforming, and analyzing time-series stock data — the backbone of data processing.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">DataFrame</span>
+            <span class="tech-tag">Time Series</span>
+            <span class="tech-tag">I/O</span>
+          </div>
+        </div>
+
+        <!-- NumPy -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--cyan"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M20 4l-16 9v22l16 9 16-9V13L20 4z" fill="#4DABCF" opacity=".7"/><path d="M28 4l-16 9v22l16 9 16-9V13L28 4z" fill="#4D77CF" opacity=".8"/><path d="M24 11l-8 5v16l8 5 8-5V16l-8-5z" fill="#013243"/></svg>
+          </div>
+          <h3>NumPy</h3>
+          <p class="tech-role">Numerical Computing</p>
+          <p class="tech-desc">High-performance N-dimensional arrays powering all mathematical computations, matrix operations, and data transformations.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Arrays</span>
+            <span class="tech-tag">Linear Algebra</span>
+            <span class="tech-tag">Fast</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category 4: Data Source ===== -->
+  <section class="tech-section tech-section--alt" id="data">
+    <div class="tech-container">
+      <div class="category-header reveal-el">
+        <div class="category-icon category-icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="category-tag">Layer 4</span>
+          <h2 class="category-title">Data Sources</h2>
+          <p class="category-desc">Reliable financial data APIs providing real-time and historical stock market information.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <!-- Yahoo Finance -->
+        <div class="tech-card tech-card--wide reveal-el">
+          <div class="tech-card-accent tech-card-accent--purple"></div>
+          <div class="tech-card-inner">
+            <div class="tech-left">
+              <div class="tech-logo">
+                <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#6001D2"/><path d="M12 12l6 12h-2l-6-12h2zm8 0l6 12 6-12h-2l-4 8.4L22 12h-2zm12 12h2v12h-2V24z" fill="#fff"/></svg>
+              </div>
+              <div>
+                <h3>Yahoo Finance API</h3>
+                <p class="tech-role">Primary Data Provider</p>
+              </div>
+              <span class="primary-badge">Primary</span>
+            </div>
+            <p class="tech-desc">Industry-standard financial data API accessed via the <code>yfinance</code> Python library. Provides OHLCV data, historical prices, dividends, and splits for global stock exchanges.</p>
+            <div class="data-features">
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                Historical stock prices
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Real-time quotes
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                OHLCV data
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Free & reliable
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">yfinance</span>
+              <span class="tech-tag">Global Markets</span>
+              <span class="tech-tag">NYSE / NSE / BSE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alpha Vantage -->
+        <div class="tech-card tech-card--wide reveal-el">
+          <div class="tech-card-accent tech-card-accent--green"></div>
+          <div class="tech-card-inner">
+            <div class="tech-left">
+              <div class="tech-logo">
+                <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#1B2838"/><path d="M14 36L24 12l10 24h-5l-5-13.5L19 36h-5z" fill="#22c55e"/><circle cx="24" cy="10" r="3" fill="#22c55e"/></svg>
+              </div>
+              <div>
+                <h3>Alpha Vantage</h3>
+                <p class="tech-role">Alternative Data Provider</p>
+              </div>
+              <span class="secondary-badge">Secondary</span>
+            </div>
+            <p class="tech-desc">Premium financial data API delivering intraday, daily, weekly, and monthly time-series data. Includes technical indicators, fundamental data, and cryptocurrency feeds.</p>
+            <div class="data-features">
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                Technical indicators
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Forex & Crypto
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                JSON & CSV
+              </div>
+              <div class="data-feature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                API key auth
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Intraday</span>
+              <span class="tech-tag">Fundamentals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category 5: Visualization ===== -->
+  <section class="tech-section" id="viz">
+    <div class="tech-container">
+      <div class="category-header reveal-el">
+        <div class="category-icon category-icon--pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <div>
+          <span class="category-tag">Layer 5</span>
+          <h2 class="category-title">Visualization</h2>
+          <p class="category-desc">Charting and plotting libraries transforming raw data into compelling visual stories.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <!-- Matplotlib -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--blue"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#11557C"/><path d="M12 34L18 22l5 5 5-10 5 8 3-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="2" fill="#E24A33"/><circle cx="18" cy="22" r="2" fill="#348ABD"/><circle cx="23" cy="27" r="2" fill="#988ED5"/><circle cx="28" cy="17" r="2" fill="#FBC15E"/><circle cx="33" cy="25" r="2" fill="#8EBA42"/><circle cx="36" cy="20" r="2" fill="#E24A33"/></svg>
+          </div>
+          <h3>Matplotlib</h3>
+          <p class="tech-role">Static Charts</p>
+          <p class="tech-desc">Publication-quality static plots for model evaluation — loss curves, accuracy plots, and prediction comparisons in research notebooks.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Pyplot</span>
+            <span class="tech-tag">Subplots</span>
+            <span class="tech-tag">Export</span>
+          </div>
+        </div>
+
+        <!-- Plotly -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--purple"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#3F4F75"/><path d="M10 36l7-14 5 7 6-16 5 10 5-7" stroke="#AB63FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 36l7-14 5 7 6-16 5 10 5-7" stroke="#00CC96" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" transform="translate(0, 3)"/></svg>
+          </div>
+          <h3>Plotly</h3>
+          <p class="tech-role">Interactive Charts</p>
+          <p class="tech-desc">Interactive, zoomable, web-based charts for candlestick patterns, time-series analysis, and dashboards with hover tooltips.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Interactive</span>
+            <span class="tech-tag">Candlestick</span>
+            <span class="tech-tag">Dash</span>
+          </div>
+        </div>
+
+        <!-- Chart.js -->
+        <div class="tech-card reveal-el">
+          <div class="tech-card-accent tech-card-accent--pink"></div>
+          <div class="tech-logo">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#FF6384" opacity=".15"/><circle cx="24" cy="24" r="14" fill="#36A2EB" opacity=".15"/><circle cx="24" cy="24" r="8" fill="#FFCE56" opacity=".25"/><path d="M10 30l8-12 6 5 7-10 7 14" stroke="#FF6384" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="30" r="2.5" fill="#FF6384"/><circle cx="18" cy="18" r="2.5" fill="#36A2EB"/><circle cx="24" cy="23" r="2.5" fill="#FFCE56"/><circle cx="31" cy="13" r="2.5" fill="#4BC0C0"/><circle cx="38" cy="27" r="2.5" fill="#9966FF"/></svg>
+          </div>
+          <h3>Chart.js</h3>
+          <p class="tech-role">Web Charts</p>
+          <p class="tech-desc">Lightweight, canvas-based charting library powering all browser-side visualizations — predicted vs actual lines, error distributions, and confidence bands.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Canvas</span>
+            <span class="tech-tag">Responsive</span>
+            <span class="tech-tag">Tooltips</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Architecture -->
+  <section class="tech-section tech-section--alt" id="architecture">
+    <div class="tech-container">
+      <div class="section-header">
+        <span class="section-tag">Architecture</span>
+        <h2 class="section-title">How It All <span class="gradient-text">Connects</span></h2>
+        <p class="section-desc">End-to-end data flow from raw market feeds to actionable predictions on your screen.</p>
+      </div>
+
+      <div class="arch-flow reveal-el">
+        <div class="arch-step">
+          <div class="arch-icon arch-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <span class="arch-label">Data Sources</span>
+          <span class="arch-tech">Yahoo Finance · Alpha Vantage</span>
+        </div>
+
+        <div class="arch-connector">
+          <svg viewBox="0 0 24 12" width="32" height="16"><path d="M2 6h16m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="arch-step">
+          <div class="arch-icon arch-icon--green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <rect x="2" y="2" width="20" height="8" rx="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <span class="arch-label">Backend</span>
+          <span class="arch-tech">Python · Flask · Django</span>
+        </div>
+
+        <div class="arch-connector">
+          <svg viewBox="0 0 24 12" width="32" height="16"><path d="M2 6h16m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="arch-step">
+          <div class="arch-icon arch-icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <span class="arch-label">ML Engine</span>
+          <span class="arch-tech">TensorFlow · Keras · Scikit-learn</span>
+        </div>
+
+        <div class="arch-connector">
+          <svg viewBox="0 0 24 12" width="32" height="16"><path d="M2 6h16m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="arch-step">
+          <div class="arch-icon arch-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <span class="arch-label">Frontend</span>
+          <span class="arch-tech">HTML · CSS · JS · Chart.js</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="cta-container">
+      <div class="cta-glow"></div>
+      <h2>Explore the Prediction Module</h2>
+      <p>See all these technologies working together in our live prediction tool.</p>
+      <a href="prediction.html" class="btn btn-primary">
+        <span>Try Prediction</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#logoGrad2)"/>
+            <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="10" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>StockPredict<span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Empowering smarter investments with artificial intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="prediction.html">Predict</a>
+          <a href="results.html">Results</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="methodology.html">Methodology</a>
+          <a href="technologies.html">Technologies</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StockPredictAI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

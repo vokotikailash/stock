@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About the Project — Stock Price Prediction</title>
+  <meta name="description" content="Learn about our Stock Price Prediction project — its objectives, scope, and how ML/AI outperforms traditional forecasting methods for smarter investing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+</head>
+<body>
+  <!-- Animated background particles -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="10" r="2" fill="white"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>StockPredict<span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Home</a></li>
+        <li><a href="index.html#features"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Features</a></li>
+        <li><a href="about.html" class="nav-active"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> About</a></li>
+        <li><a href="methodology.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Methodology</a></li>
+        <li><a href="results.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Results</a></li>
+        <li><a href="technologies.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Technologies</a></li>
+        <li><a href="contact.html"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Contact</a></li>
+        <li><a href="prediction.html" class="nav-cta"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Try Prediction</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Top Ticker Tape -->
+  <div class="top-ticker">
+    <div class="ticker-track">
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="ticker-content">
+        <span class="t-up">AAPL $185.92 <small>+1.2%</small></span>
+        <span class="t-down">TSLA $175.34 <small>-2.5%</small></span>
+        <span class="t-up">NVDA $822.79 <small>+4.1%</small></span>
+        <span class="t-up">MSFT $415.60 <small>+0.8%</small></span>
+        <span class="t-down">GOOGL $142.65 <small>-0.3%</small></span>
+        <span class="t-up">AMZN $178.15 <small>+1.5%</small></span>
+        <span class="t-up">META $505.20 <small>+2.8%</small></span>
+        <span class="t-down">NFLX $610.12 <small>-1.1%</small></span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Page Hero -->
+  <header class="page-hero">
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="page-hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        About the Project
+      </div>
+      <h1 class="page-hero-title">
+        Understanding Our <span class="gradient-text">Mission</span>
+      </h1>
+      <p class="page-hero-subtitle">
+        Bridging the gap between complex financial data and actionable investment insights through the power of artificial intelligence.
+      </p>
+    </div>
+  </header>
+
+  <!-- Project Overview -->
+  <section class="about-section" id="overview">
+    <div class="about-section-container">
+      <div class="content-card content-card--wide">
+        <div class="content-card-header">
+          <div class="content-icon content-icon--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+          </div>
+          <span class="section-tag">Overview</span>
+        </div>
+        <h2 class="content-title">Project Overview</h2>
+        <p class="content-text">
+          The <strong>Stock Price Prediction</strong> project is an end-to-end intelligent system designed to forecast
+          future stock prices by leveraging historical market data and advanced machine learning techniques. In an era
+          where financial markets move at lightning speed, having a tool that can process vast amounts of data and
+          identify patterns invisible to the human eye is no longer a luxury — it's a necessity.
+        </p>
+        <p class="content-text">
+          Our platform ingests years of historical closing prices, trading volumes, technical indicators, and market
+          sentiment data, then applies deep learning architectures — particularly <strong>Long Short-Term Memory (LSTM)</strong>
+          networks — to uncover non-linear relationships and temporal dependencies in stock price movements.
+        </p>
+        <div class="overview-highlights">
+          <div class="highlight-item">
+            <div class="highlight-number">01</div>
+            <div>
+              <h4>Data-Driven</h4>
+              <p>Processes millions of historical data points from global exchanges</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-number">02</div>
+            <div>
+              <h4>AI-Powered</h4>
+              <p>Uses LSTM neural networks for time-series forecasting</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-number">03</div>
+            <div>
+              <h4>User-Centric</h4>
+              <p>Delivers insights through an intuitive, visual interface</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section class="about-section about-section--alt" id="objectives">
+    <div class="about-section-container">
+      <div class="section-header">
+        <span class="section-tag">Goals</span>
+        <h2 class="section-title">Project <span class="gradient-text">Objectives</span></h2>
+        <p class="section-desc">What we set out to achieve with this platform</p>
+      </div>
+      <div class="objectives-grid">
+        <div class="objective-card">
+          <div class="objective-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <h3>Predict Future Stock Prices</h3>
+          <p>
+            Build a robust machine learning model capable of accurately forecasting stock prices
+            for the next 30 days based on historical closing price data, technical indicators,
+            and market trends.
+          </p>
+        </div>
+        <div class="objective-card">
+          <div class="objective-icon objective-icon--violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Help Investors Make Informed Decisions</h3>
+          <p>
+            Empower both retail and institutional investors with data-driven insights that reduce
+            uncertainty and emotional bias in trading decisions, ultimately leading to better
+            portfolio performance.
+          </p>
+        </div>
+        <div class="objective-card">
+          <div class="objective-icon objective-icon--cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>Provide an Accessible Interface</h3>
+          <p>
+            Deliver predictions through a clean, intuitive web platform where users can select
+            stock tickers, view historical trends with interactive charts, and receive ML-generated
+            forecasts — all without needing technical expertise.
+          </p>
+        </div>
+        <div class="objective-card">
+          <div class="objective-icon objective-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10"/>
+              <path d="M18 20V4"/>
+              <path d="M6 20v-4"/>
+            </svg>
+          </div>
+          <h3>Continuously Improve Accuracy</h3>
+          <p>
+            Implement feedback loops and retraining pipelines so the model evolves with new market
+            data, adapts to regime changes, and maintains prediction reliability over time.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope -->
+  <section class="about-section" id="scope">
+    <div class="about-section-container">
+      <div class="content-card content-card--wide">
+        <div class="content-card-header">
+          <div class="content-icon content-icon--cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <span class="section-tag">Scope</span>
+        </div>
+        <h2 class="content-title">Project Scope</h2>
+        <p class="content-text">
+          This project focuses on building an intelligent prediction system specifically for equity markets,
+          covering the complete pipeline from data acquisition to user-facing visualization.
+        </p>
+
+        <div class="scope-grid">
+          <div class="scope-item scope-item--included">
+            <div class="scope-header">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Included</span>
+            </div>
+            <ul class="scope-list">
+              <li>Historical stock data collection using the <strong>yfinance</strong> API</li>
+              <li>Data preprocessing, normalization, and feature engineering</li>
+              <li>LSTM-based deep learning model for time-series prediction</li>
+              <li>Interactive web dashboard for stock selection and visualization</li>
+              <li>30-day price forecasting with confidence intervals</li>
+              <li>Real-time stock data fetching and chart rendering</li>
+              <li>Support for major stock exchanges (NYSE, NASDAQ, BSE, NSE)</li>
+            </ul>
+          </div>
+          <div class="scope-item scope-item--excluded">
+            <div class="scope-header">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+              </svg>
+              <span>Out of Scope</span>
+            </div>
+            <ul class="scope-list">
+              <li>High-frequency trading (HFT) or sub-second predictions</li>
+              <li>Derivatives, options, or cryptocurrency markets</li>
+              <li>Financial advisory or fiduciary recommendations</li>
+              <li>Live automated trading bot execution</li>
+              <li>Fundamental analysis (earnings reports, balance sheets)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Statement -->
+  <section class="about-section about-section--alt" id="problem">
+    <div class="about-section-container">
+      <div class="section-header">
+        <span class="section-tag">The Challenge</span>
+        <h2 class="section-title">Problem <span class="gradient-text">Statement</span></h2>
+        <p class="section-desc">Why traditional methods fall short and how AI changes the game</p>
+      </div>
+
+      <div class="problem-layout">
+        <!-- The Problem -->
+        <div class="problem-card">
+          <div class="problem-card-accent problem-card-accent--red"></div>
+          <h3 class="problem-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            The Limitations of Traditional Methods
+          </h3>
+          <p>
+            For decades, investors have relied on <strong>fundamental analysis</strong> (studying financial statements,
+            earnings ratios, and macroeconomic indicators) and <strong>technical analysis</strong> (chart patterns,
+            moving averages, RSI, Bollinger Bands) to forecast price movements.
+          </p>
+          <p>
+            While these methods provide useful frameworks, they suffer from critical limitations:
+          </p>
+          <ul class="problem-list">
+            <li>
+              <strong>Human bias:</strong> Emotional decision-making, confirmation bias, and recency bias lead to
+              inconsistent predictions and poor risk assessment.
+            </li>
+            <li>
+              <strong>Linear assumptions:</strong> Traditional statistical models like ARIMA assume linearity and
+              stationarity — assumptions that rarely hold in chaotic, real-world stock markets.
+            </li>
+            <li>
+              <strong>Information overload:</strong> Modern markets generate terabytes of data daily.
+              No human analyst can process price feeds, news sentiment, social media signals, and global events simultaneously.
+            </li>
+            <li>
+              <strong>Lagging indicators:</strong> Many technical indicators are inherently backward-looking, reacting
+              to price changes after they've already occurred rather than anticipating them.
+            </li>
+            <li>
+              <strong>Inability to capture non-linear patterns:</strong> Stock prices are influenced by complex,
+              non-linear interactions between hundreds of variables that traditional regression models cannot capture.
+            </li>
+          </ul>
+        </div>
+
+        <!-- The Solution -->
+        <div class="problem-card problem-card--solution">
+          <div class="problem-card-accent problem-card-accent--green"></div>
+          <h3 class="problem-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            Why ML/AI Approaches Are Superior
+          </h3>
+          <p>
+            Machine learning — and deep learning in particular — addresses every shortcoming of traditional methods:
+          </p>
+          <ul class="solution-list">
+            <li>
+              <div class="solution-point">
+                <span class="solution-label">Non-Linear Modeling</span>
+                <p>Neural networks, especially LSTMs, can capture complex non-linear relationships and temporal dependencies that linear models completely miss.</p>
+              </div>
+            </li>
+            <li>
+              <div class="solution-point">
+                <span class="solution-label">Pattern Recognition at Scale</span>
+                <p>ML models process thousands of features across millions of data points simultaneously, detecting subtle patterns no human analyst could identify.</p>
+              </div>
+            </li>
+            <li>
+              <div class="solution-point">
+                <span class="solution-label">Adaptive Learning</span>
+                <p>Unlike static rule-based systems, ML models continuously learn from new data, adapting to changing market conditions and regime shifts.</p>
+              </div>
+            </li>
+            <li>
+              <div class="solution-point">
+                <span class="solution-label">Emotion-Free Predictions</span>
+                <p>AI removes cognitive biases entirely, providing purely data-driven forecasts based on statistical evidence rather than gut feeling.</p>
+              </div>
+            </li>
+            <li>
+              <div class="solution-point">
+                <span class="solution-label">Multi-Dimensional Analysis</span>
+                <p>Models can incorporate price history, volume, technical indicators, and sentiment data — analyzing all dimensions simultaneously for holistic predictions.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th>Traditional Methods</th>
+              <th>ML/AI Approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Processing</td>
+              <td><span class="table-badge table-badge--weak">Limited</span></td>
+              <td><span class="table-badge table-badge--strong">Millions of points</span></td>
+            </tr>
+            <tr>
+              <td>Pattern Detection</td>
+              <td><span class="table-badge table-badge--weak">Linear only</span></td>
+              <td><span class="table-badge table-badge--strong">Non-linear & temporal</span></td>
+            </tr>
+            <tr>
+              <td>Bias Resistance</td>
+              <td><span class="table-badge table-badge--weak">Prone to bias</span></td>
+              <td><span class="table-badge table-badge--strong">Objective & data-driven</span></td>
+            </tr>
+            <tr>
+              <td>Adaptability</td>
+              <td><span class="table-badge table-badge--weak">Static rules</span></td>
+              <td><span class="table-badge table-badge--strong">Self-improving</span></td>
+            </tr>
+            <tr>
+              <td>Real-time Speed</td>
+              <td><span class="table-badge table-badge--weak">Manual analysis</span></td>
+              <td><span class="table-badge table-badge--strong">Sub-second inference</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-container">
+      <div class="cta-glow"></div>
+      <h2>Ready to See It in Action?</h2>
+      <p>Experience the power of AI-driven stock prediction and make your next investment with confidence.</p>
+      <a href="prediction.html" class="btn btn-primary" id="ctaTryBtn">
+        <span>Try Prediction</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#logoGrad2)"/>
+            <path d="M8 22L13 15L17 18L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="10" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>StockPredict<span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Empowering smarter investments with artificial intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="#">Pricing</a>
+          <a href="#">API</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StockPredictAI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
